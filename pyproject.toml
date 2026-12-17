@@ -1,0 +1,19 @@
+[project]
+name = "github-profile"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["pillow>=11"]
+
+[dependency-groups]
+dev = ["ruff", "mypy"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["generate.py", "fetch_stats.py", "tests"]

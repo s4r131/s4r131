@@ -1,0 +1,106 @@
+# Everything on the profile comes from this file.
+# Edit it, then run:  .venv/bin/python generate.py   (rebuilds assets/profile.svg and README.md)
+# Stats, languages and the streak come from data/github.json, which the GitHub Action refreshes daily.
+
+[hero]
+name = "s4r131"                     # A-Z, a-z, 0-9, space, dash; 13 characters max
+alias = "STEVEN"                    # glitches in for a split second a few times per loop; same length as name
+tagline = "Software Engineer"
+location = "Los Angeles, CA"
+avatar = "src/avatar.png"          # flat background is cut out automatically
+mosaic = [0.304, 0.0, 0.717, 0.478]  # scrambler core: left, top, right, bottom (0-1 of image); nothing inside it is drawn
+
+# Shown as a git log, newest first; the first line gets the (HEAD -> main) marker
+[about]
+lines = [
+  "Software Engineer II - CSULA",
+  "M.S. Computer Science - USC",
+  "B.S. Nuclear Engineering - UC Berkeley",
+  "U.S. Marine Corps - 0311",
+]
+
+# Icons are files in src/icons (from Devicon, MIT). tint = recolour a dark icon for the black tiles.
+[[stack]]
+name = "Python"
+icon = "python"
+
+[[stack]]
+name = "C"
+icon = "c"
+
+[[stack]]
+name = "Bash"
+icon = "bash"
+tint = "#4fa847"
+
+[[stack]]
+name = "Linux"
+icon = "linux"
+tint = "#f2e8e9"
+
+[[stack]]
+name = "Docker"
+icon = "docker"
+
+[[stack]]
+name = "Git"
+icon = "git"
+
+[[stack]]
+name = "SQL"
+icon = "postgresql"
+
+[[stack]]
+name = "Django"
+icon = "django"
+tint = "#44b78b"
+
+[[stack]]
+name = "FastAPI"
+icon = "fastapi"
+
+[[stack]]
+name = "OpenCV"
+icon = "opencv"
+
+# Public repos only; cards are drawn in this order and linked below the grid in the README
+[[projects]]
+name = "ChemScan"
+desc = "Real-time chemical container inspection with OCR"
+tags = ["Python", "YOLOv8-OBB", "EasyOCR"]
+repo = "https://github.com/s4r131/ChemScan"
+
+[[projects]]
+name = "ncrypted"
+desc = "End-to-end encrypted iOS file sharing, QR key exchange"
+tags = ["Dart", "Flutter", "E2EE"]
+repo = "https://github.com/s4r131/ncrypted"
+
+[[projects]]
+name = "RRF-Hybrid-RAG"
+desc = "Dense + BM25 retrieval fused with RRF, then reranked"
+tags = ["Python", "RAG", "BM25"]
+repo = "https://github.com/s4r131/RRF-Hybrid-RAG"
+
+[[projects]]
+name = "AeroClean"
+desc = "MAVLink drone that autonomously cleans surfaces"
+tags = ["Python", "MAVLink", "YOLO"]
+repo = "https://github.com/s4r131/AeroClean"
+
+[[contact]]
+label = "softdyne.net"
+url = "https://softdyne.net"
+icon = "link"
+
+[[contact]]
+label = "LinkedIn"
+url = "https://www.linkedin.com/in/steven-melgar-b8938116b"
+icon = "linkedin"
+tint = "#3b9eea"
+
+# Add an email tile if you want one public:
+# [[contact]]
+# label = "Email"
+# url = "mailto:you@softdyne.net"
+# icon = "link"

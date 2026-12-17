@@ -1,0 +1,32 @@
+name: Rebuild profile
+on:
+  schedule:
+    - cron: "23 9 * * *" # daily refresh of stats, languages and streak
+  push:
+    paths: ["profile.toml", "generate.py", "fetch_stats.py", "src/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install "pillow>=11"
+      - run: python -W error -m unittest discover -s tests -t .
+      - name: Fetch public GitHub numbers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python fetch_stats.py "${{ github.repository_owner }}"
+      - run: python generate.py
+      - name: Commit regenerated files
+        run: |
+          # commit as the profile owner so the repo shows a single contributor
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add assets README.md data
+          git diff --cached --quiet || { git commit -m "Rebuild profile"; git push; }
